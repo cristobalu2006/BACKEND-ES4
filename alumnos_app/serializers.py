@@ -9,7 +9,7 @@ class AlumnoSerializer(serializers.ModelSerializer):
         model = alumno
         fields = '__all__'
 
-class AsignaturasSerializer(serializers.ModelSerializer):
+class AsignaturaSerializer(serializers.ModelSerializer):
     class Meta:
         model = asignatura_semestre
         fields = '__all__'
