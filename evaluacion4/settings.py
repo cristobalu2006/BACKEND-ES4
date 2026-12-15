@@ -37,8 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'rest_framework', # Aquí se añade djangorestframework
-    #'mascotas' # Aplicación creada y añadida
+    'rest_framework',
+    'alumnos_app',
 ]
 
 MIDDLEWARE = [
