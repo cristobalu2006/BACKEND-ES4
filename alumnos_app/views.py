@@ -1,7 +1,8 @@
 from rest_framework.authtoken.models import Token
 
 from rest_framework import status
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
+from rest_framework.throttling import AnonRateThrottle
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from django.contrib.auth import authenticate
@@ -10,9 +11,12 @@ from django.contrib.auth import authenticate
 from alumnos_app.models import alumno, asignatura_semestre
 from alumnos_app.serializers import AlumnoSerializer, AsignaturaSerializer
 
+
+
 #LOGIN Y LOGOUT___________________________________
 @api_view(['POST'])
 @permission_classes([AllowAny])
+@throttle_classes([AnonRateThrottle])
 def login(request):
 
     usuario  = request.data.get('username')
