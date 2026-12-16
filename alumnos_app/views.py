@@ -99,7 +99,7 @@ def asignaturas_de_alumno(request, id):
 def modificar_alumno(request, id):
     try:
         alumno_obtenido = alumno.objects.get(id=id)
-        serializado = AlumnoSerializer(alumno_obtenido, data=request.data)
+        serializado = AlumnoSerializer(alumno_obtenido, data=request.data, partial=True)
 
         if serializado.is_valid():
             serializado.save()
@@ -154,7 +154,7 @@ def listar_asignaturas(request):
 def modificar_asignatura(request, id):
     try:
         asignatura_obtenida = asignatura_semestre.objects.get(id=id)
-        serializado = AsignaturaSerializer(asignatura_obtenida, data=request.data)
+        serializado = AsignaturaSerializer(asignatura_obtenida, data=request.data, partial=True)
 
         if serializado.is_valid():
             serializado.save()

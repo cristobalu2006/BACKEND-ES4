@@ -20,7 +20,7 @@ class asignatura_semestre(models.Model):
     codigo = models.CharField(max_length=10, null=False)
     nombre = models.CharField(max_length=100, null = False)
     semestre = models.CharField(max_length=6, null = False)
-    notafinal = models.DecimalField(
+    nota_final = models.DecimalField(
         default=2.1,
         max_digits=2,
         decimal_places=1,
@@ -29,7 +29,7 @@ class asignatura_semestre(models.Model):
             MaxValueValidator(Decimal('7.0')),
         ])
 
-    alumno_id = models.ForeignKey(alumno, on_delete=models.CASCADE, null=False)
+    alumno = models.ForeignKey(alumno, on_delete=models.CASCADE, null=False)
 
     class Meta:
         verbose_name_plural = 'asignaturas_semestres'
